@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Stock Market Analysis</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+<h2>📈 Stock Market Analysis</h2>
+
+<form method="POST">
+<input type="text" name="stock" placeholder="Enter stock (RELIANCE.NS)">
+<br><br>
+<button type="submit">Predict</button>
+</form>
+
+{% if prediction %}
+<h3>Next Day Closing Price: {{ prediction }}</h3>
+{% endif %}
+
+{% if graph %}
+<img src="{{ graph }}" width="450">
+{% endif %}
+
+</div>
+
+</body>
+</html>
